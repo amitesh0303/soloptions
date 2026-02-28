@@ -14,8 +14,14 @@ const IV_BASE: Record<string, number> = {
   ETH: 0.75,
 };
 
+function getStrikeStep(spot: number): number {
+  if (spot < 500) return Math.round(spot * 0.05) || 5;
+  if (spot < 5000) return Math.round(spot / 10) * 10;
+  return Math.round(spot / 100) * 100;
+}
+
 function generateStrikes(spot: number): number[] {
-  const step = spot < 500 ? Math.round(spot * 0.05) || 5 : spot < 5000 ? Math.round(spot / 10) * 10 : Math.round(spot / 100) * 100;
+  const step = getStrikeStep(spot);
   const base = Math.round(spot / step) * step;
   return [
     base - step * 3,

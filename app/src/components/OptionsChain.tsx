@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { OptionContract, OptionType } from "@/types";
 import { formatUSD, formatNumber, formatIV, formatDateShort } from "@/utils/formatters";
 import { ArrowUpDown } from "lucide-react";
@@ -24,11 +24,13 @@ export function OptionsChain({
     (c) => filter === "ALL" || c.type === filter
   );
 
-  // Find ATM strike
-  const strikes = Array.from(new Set(contracts.map((c) => c.strike)));
-  const atmStrike = strikes.reduce((prev, curr) =>
-    Math.abs(curr - spotPrice) < Math.abs(prev - spotPrice) ? curr : prev
-  );
+  // Find ATM strike (memoized to avoid recomputing on every render)
+  const atmStrike = useMemo(() => {
+    const strikes = Array.from(new Set(contracts.map((c) => c.strike)));
+    return strikes.reduce((prev, curr) =>
+      Math.abs(curr - spotPrice) < Math.abs(prev - spotPrice) ? curr : prev
+    );
+  }, [contracts, spotPrice]);
 
   return (
     <div className="bg-gray-900 rounded-xl border border-gray-800 overflow-hidden">
