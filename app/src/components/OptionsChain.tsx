@@ -25,7 +25,7 @@ export function OptionsChain({
   );
 
   // Find ATM strike
-  const strikes = [...new Set(contracts.map((c) => c.strike))];
+  const strikes = Array.from(new Set(contracts.map((c) => c.strike)));
   const atmStrike = strikes.reduce((prev, curr) =>
     Math.abs(curr - spotPrice) < Math.abs(prev - spotPrice) ? curr : prev
   );

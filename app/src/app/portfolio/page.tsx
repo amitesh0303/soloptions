@@ -26,7 +26,7 @@ export default function PortfolioPage() {
   const [typeFilter, setTypeFilter] = useState<"ALL" | OptionType>("ALL");
   const [statusFilter, setStatusFilter] = useState<"ALL" | OptionStatus>("ALL");
 
-  const assets = ["ALL", ...new Set(all.map((p) => p.asset))];
+  const assets = ["ALL", ...Array.from(new Set(all.map((p) => p.asset)))];
 
   const positions = all.filter((p) => {
     if (assetFilter !== "ALL" && p.asset !== assetFilter) return false;

@@ -241,8 +241,18 @@ function TradePageInner() {
 export default function TradePage() {
   return (
     <Suspense fallback={
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="text-gray-500">Loading...</div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="h-9 w-48 bg-gray-800 rounded-lg animate-pulse mb-2" />
+        <div className="h-4 w-32 bg-gray-800 rounded animate-pulse mb-8" />
+        <div className="flex gap-2 mb-6">
+          {[1,2,3,4,5].map(i => (
+            <div key={i} className="h-8 w-20 bg-gray-800 rounded-lg animate-pulse" />
+          ))}
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="lg:col-span-2 bg-gray-900 rounded-xl border border-gray-800 h-96 animate-pulse" />
+          <div className="bg-gray-900 rounded-xl border border-gray-800 h-96 animate-pulse" />
+        </div>
       </div>
     }>
       <TradePageInner />
